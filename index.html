@@ -1,123 +1,518 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  
   <meta name="google-site-verification" content="bGSBEIKvd5f-Lq28Eijer6smpacRRRUry8SU_Fii45g" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#092b3a" />
-  <meta name="description" content="Grow Wish Computer Training Center မှ Office, Graphic Design, Accounting, Web နှင့် Kids သင်တန်းများကို လေ့လာနိုင်ပါသည်။" />
+  <meta name="theme-color" content="#070d1f" />
+  <meta name="description" content="Grow Wish Computer Training Center မှ Office, Graphic Design, Accounting, Web, Chinese Language နှင့် Kids သင်တန်းများကို လေ့လာနိုင်ပါသည်။" />
   <title>Grow Wish | Computer Training Center</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --navy: #092b3a;
-      --navy-2: #123f50;
-      --green: #159b62;
-      --green-dark: #08794b;
-      --mint: #eaf8f1;
-      --ink: #142d38;
-      --muted: #60727a;
-      --line: #e6eeea;
-      --paper: #f7faf8;
-      --white: #fff;
-      --shadow: 0 16px 45px rgba(9, 43, 58, .09);
+      --bg-void: #030e21;
+      --bg-deep: #061c3d;
+      --bg-nebula: #092b5a;
+      --surface: rgba(6, 28, 61, 0.76);
+      --surface-strong: rgba(7, 33, 71, 0.92);
+      --surface-hover: rgba(10, 44, 92, 0.88);
+      --navy: #eef7ff;
+      --navy-2: #c4def7;
+      --logo-navy: #063260;
+      --green: #00a854;
+      --green-dark: #008744;
+      --cyan: #2eb886;
+      --violet: #0c4a8a;
+      --mint: rgba(0, 168, 84, 0.16);
+      --ink: #eaf4ff;
+      --muted: #9ec0e0;
+      --line: rgba(88, 166, 255, 0.2);
+      --line-glow: rgba(0, 168, 84, 0.52);
+      --white: #061b3a;
+      --shadow: 0 20px 52px rgba(2, 10, 28, 0.6);
       --radius: 22px;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--white);
+      background-color: #030e21;
+      background-image:
+        radial-gradient(2px 2px at 10% 14%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 24% 30%, rgba(134, 239, 172, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 38% 12%, rgba(147, 197, 253, 0.85), transparent),
+        radial-gradient(2px 2px at 56% 24%, rgba(52, 211, 153, 0.75), transparent),
+        radial-gradient(2px 2px at 74% 11%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 89% 32%, rgba(110, 231, 183, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 16% 62%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(2px 2px at 45% 68%, rgba(147, 197, 253, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 82% 72%, rgba(74, 222, 128, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 64% 88%, rgba(147, 197, 253, 0.7), transparent),
+        radial-gradient(circle at 75% 22%, rgba(0, 168, 84, 0.22) 0%, rgba(6, 50, 96, 0.35) 35%, transparent 65%),
+        radial-gradient(circle at 18% 72%, rgba(0, 168, 84, 0.16) 0%, rgba(12, 74, 138, 0.2) 32%, transparent 58%),
+        radial-gradient(circle at 82% 84%, rgba(6, 50, 96, 0.32) 0%, rgba(0, 168, 84, 0.1) 28%, transparent 55%),
+        linear-gradient(180deg, #030e21 0%, #051836 48%, #041128 100%);
+      background-attachment: fixed;
       font-family: "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", system-ui, sans-serif;
       line-height: 1.75;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+
+    /* Header & Jumping Mouse-Over Navbar */
     .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,.94);
-      border-bottom: 1px solid rgba(230,238,234,.9);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(6, 11, 26, 0.82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
     .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand img { width: 142px; height: 61px; object-fit: contain; display: block; }
-    .brand-copy { display: flex; flex-direction: column; line-height: 1.35; }
-    .brand-copy strong { color: var(--navy); font-size: 15px; letter-spacing: .01em; }
+    .brand img { width: 158px; height: 54px; object-fit: contain; display: block; padding: 6px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #04131d;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(22, 185, 120, 0.35);
+    }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.3; }
+    .brand-copy strong { color: #ffffff; font-size: 15px; letter-spacing: .04em; }
     .brand-copy span { color: var(--muted); font-size: 11px; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { color: #314b55; font-size: 14px; font-weight: 700; transition: color .2s ease; white-space: nowrap; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
-    .nav-cta { padding: 10px 18px; border-radius: 999px; background: var(--green); color: white !important; }
-    .nav-cta:hover { background: var(--green-dark); }
-    .menu-toggle { display: none; border: 0; background: var(--mint); color: var(--navy); width: 44px; height: 44px; border-radius: 13px; font-size: 22px; cursor: pointer; }
 
+    .nav-links { display: flex; align-items: center; gap: 10px; }
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 12px;
+      color: #c9d9ec;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition:
+        transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(22, 185, 120, 0.18);
+      outline: none;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+    }
+    .nav-cta {
+      padding: 10px 18px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, var(--green), #12a382);
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(22, 185, 120, 0.28);
+    }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover,
+    .nav-cta:focus-visible {
+      background: linear-gradient(135deg, #1ad088, #14b892) !important;
+      transform: translateY(-5px) scale(1.03) !important;
+      box-shadow: 0 12px 26px rgba(22, 185, 120, 0.4) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Hero Section - Logo Navy & Green Universe Theme */
     .hero {
       position: relative; overflow: hidden;
       padding: 88px 0 82px;
-      background: radial-gradient(circle at 88% 15%, rgba(42,190,126,.18), transparent 27%), linear-gradient(125deg, #f5fbf7 0%, #f1f8f6 48%, #e9f7f0 100%);
+      background:
+        radial-gradient(circle at 76% 42%, rgba(0, 168, 84, 0.22) 0%, rgba(6, 50, 96, 0.36) 36%, transparent 64%),
+        radial-gradient(circle at 22% 78%, rgba(0, 168, 84, 0.18), transparent 42%),
+        linear-gradient(135deg, rgba(3, 14, 33, 0.86) 0%, rgba(6, 28, 61, 0.74) 50%, rgba(5, 36, 62, 0.78) 100%);
+      border-bottom: 1px solid var(--line);
     }
-    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(21,155,98,.12); border-radius: 50%; pointer-events: none; }
-    .hero::before { width: 440px; height: 440px; right: -165px; top: -210px; }
-    .hero::after { width: 310px; height: 310px; right: -100px; top: -145px; }
+    .hero::before, .hero::after {
+      content: ""; position: absolute;
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::before {
+      width: 620px; height: 620px; right: -120px; top: -140px;
+      border: 1px solid rgba(0, 168, 84, 0.24);
+      box-shadow: 0 0 80px rgba(0, 168, 84, 0.14), inset 0 0 60px rgba(56, 189, 248, 0.1);
+    }
+    .hero::after {
+      width: 420px; height: 420px; right: -20px; top: -40px;
+      border: 1px dashed rgba(96, 165, 250, 0.28);
+      box-shadow: 0 0 50px rgba(0, 168, 84, 0.12);
+    }
+
     .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 54px; position: relative; z-index: 1; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid #ccebdd; border-radius: 999px; color: var(--green-dark); background: rgba(255,255,255,.72); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(21,155,98,.12); }
-    h1 { margin: 22px 0 16px; color: var(--navy); font-size: clamp(35px, 5vw, 58px); line-height: 1.25; letter-spacing: -.035em; }
-    h1 .accent { color: var(--green); }
-    .hero-lead { max-width: 600px; color: #526a73; font-size: 16px; line-height: 2; margin: 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      color: #7ee8be;
+      background: rgba(15, 29, 58, 0.75);
+      font-size: 12px; font-weight: 800; letter-spacing: .06em;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(22, 185, 120, 0.22), 0 0 10px var(--green);
+    }
+    h1 {
+      margin: 22px 0 16px;
+      color: #ffffff;
+      font-size: clamp(35px, 5vw, 58px);
+      line-height: 1.25;
+      letter-spacing: -.03em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    h1 .accent {
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead { max-width: 600px; color: #b8cae0; font-size: 16px; line-height: 2; margin: 0; }
     .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 49px; padding: 0 22px; border: 0; border-radius: 13px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { color: white; background: var(--green); box-shadow: 0 10px 22px rgba(21,155,98,.2); }
-    .btn-primary:hover { background: var(--green-dark); box-shadow: 0 13px 24px rgba(21,155,98,.25); }
-    .btn-secondary { color: var(--navy); background: white; border: 1px solid #dce9e2; }
-    .hero-note { margin-top: 24px; display: flex; align-items: center; gap: 10px; color: #708189; font-size: 12px; }
-    .hero-note span { width: 24px; height: 1px; background: #9db9ac; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      min-height: 49px; padding: 0 22px; border: 0; border-radius: 13px;
+      font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: transform .25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--green), #0ea572);
+      box-shadow: 0 10px 26px rgba(22, 185, 120, 0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1ed088, #12b886);
+      box-shadow: 0 14px 30px rgba(22, 185, 120, 0.4);
+    }
+    .btn-secondary {
+      color: #e6f0fc;
+      background: rgba(19, 34, 68, 0.78);
+      border: 1px solid rgba(130, 178, 255, 0.25);
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(29, 49, 92, 0.9);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .hero-note { margin-top: 24px; display: flex; align-items: center; gap: 10px; color: #92a8c3; font-size: 12px; }
+    .hero-note span { width: 24px; height: 1px; background: rgba(56, 189, 248, 0.5); }
+
     .hero-art { min-height: 350px; display: grid; place-items: center; position: relative; }
-    .orbit { width: min(350px, 100%); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #d9f3e5, #f8fffb); border: 1px solid #d2eddf; display: grid; place-items: center; box-shadow: inset 0 0 0 18px rgba(255,255,255,.45), var(--shadow); position: relative; }
-    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px dashed rgba(21,155,98,.26); border-radius: 50%; }
-    .orbit::before { inset: 28px; }
-    .orbit::after { inset: 62px; }
-    .hero-logo-card { position: relative; z-index: 1; width: 210px; min-height: 142px; display: grid; place-items: center; padding: 20px; background: white; border: 1px solid #edf3ef; border-radius: 26px; box-shadow: 0 18px 38px rgba(9,43,58,.12); }
+    .orbit {
+      width: min(350px, 100%); aspect-ratio: 1; border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 168, 84, 0.26) 0%, rgba(6, 50, 96, 0.42) 48%, rgba(3, 14, 33, 0.9) 100%);
+      border: 1px solid rgba(0, 168, 84, 0.38);
+      display: grid; place-items: center;
+      box-shadow:
+        inset 0 0 42px rgba(0, 168, 84, 0.2),
+        0 0 70px rgba(0, 168, 84, 0.2),
+        0 0 110px rgba(6, 50, 96, 0.35);
+      position: relative;
+    }
+    .orbit::before, .orbit::after {
+      content: ""; position: absolute;
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      border-radius: 50%;
+      animation: orbitSpin 36s linear infinite;
+    }
+    .orbit::before { inset: 26px; }
+    .orbit::after { inset: 58px; border-color: rgba(139, 92, 246, 0.35); animation-direction: reverse; animation-duration: 24s; }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-logo-card {
+      position: relative; z-index: 1; width: 210px; min-height: 142px;
+      display: grid; place-items: center; padding: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 26px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 28px rgba(56, 189, 248, 0.22);
+    }
     .hero-logo-card img { width: 170px; max-width: 100%; height: auto; object-fit: contain; }
-    .float-tag { position: absolute; z-index: 2; padding: 10px 14px; border-radius: 14px; background: white; color: var(--navy); box-shadow: 0 10px 28px rgba(9,43,58,.1); font-size: 12px; font-weight: 800; }
+    .hero-logo-fallback {
+      display: none;
+      text-align: center;
+      color: #092b3a;
+    }
+    .hero-logo-fallback strong { display: block; font-size: 20px; font-weight: 900; letter-spacing: .04em; }
+    .hero-logo-fallback span { font-size: 11px; color: #159b62; font-weight: 800; }
+    .float-tag {
+      position: absolute; z-index: 2; padding: 10px 14px; border-radius: 14px;
+      background: rgba(14, 26, 54, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e6f3ff;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      font-size: 12px; font-weight: 800;
+    }
     .float-tag.one { top: 42px; left: -12px; }
     .float-tag.two { right: -20px; bottom: 55px; }
 
-    .section { padding: 88px 0; }
-    .section-head { max-width: 690px; margin: 0 auto 42px; text-align: center; }
-    .section-kicker { color: var(--green-dark); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
-    h2 { color: var(--navy); font-size: clamp(28px, 3.4vw, 39px); line-height: 1.35; margin: 10px 0 12px; letter-spacing: -.025em; }
+    /* Sections & Course Categories */
+    .section { padding: 88px 0; position: relative; }
+    .section-head { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+    .section-kicker { color: #5eead4; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { color: #ffffff; font-size: clamp(28px, 3.4vw, 39px); line-height: 1.35; margin: 10px 0 12px; letter-spacing: -.025em; }
     .section-head p { color: var(--muted); font-size: 14px; margin: 0; }
-    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .course-card { min-height: 214px; padding: 25px 24px 23px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 5px 18px rgba(9,43,58,.025); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-    .course-card:hover { transform: translateY(-5px); border-color: #bfe7d2; box-shadow: var(--shadow); }
-    .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .course-icon { width: 47px; height: 47px; border-radius: 15px; display: grid; place-items: center; background: var(--mint); color: var(--green-dark); font-size: 21px; font-weight: 900; }
-    .course-number { color: #9aaba5; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
-    .course-card h3 { margin: 19px 0 7px; color: var(--navy); font-size: 17px; line-height: 1.5; }
-    .course-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
-    .course-card .course-arrow { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--green-dark); font-size: 12px; font-weight: 800; }
+
+    /* Course Categories Slideshow & Loop */
+    .course-carousel {
+      position: relative;
+      --slides-per-view: 3;
+      --slide-gap: 20px;
+    }
+    .course-viewport {
+      overflow: hidden;
+      padding: 10px 4px 18px;
+      margin: -10px -4px -18px;
+    }
+    .course-grid {
+      display: flex;
+      gap: var(--slide-gap);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .course-card {
+      flex: 0 0 calc((100% - (var(--slides-per-view) - 1) * var(--slide-gap)) / var(--slides-per-view));
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(2, 6, 20, 0.35);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .carousel-controls {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .carousel-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .carousel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-strong);
+      color: #ffffff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .carousel-btn:hover,
+    .carousel-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      background: var(--surface-hover);
+      outline: none;
+    }
+    .carousel-btn.toggle-play {
+      font-size: 12px;
+      gap: 6px;
+      color: #7ee8be;
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(158, 192, 224, 0.32);
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+    .carousel-dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+    }
+    .carousel-status {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-glow);
+      background: var(--surface-hover);
+      box-shadow: 0 20px 44px rgba(2, 6, 20, 0.55), 0 0 24px rgba(22, 185, 120, 0.14);
+    }
+    .course-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .course-icon {
+      width: 47px; height: 47px; border-radius: 15px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(22, 185, 120, 0.22), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: #6ee7b7; font-size: 20px; font-weight: 900;
+    }
+    .course-number { color: #7e96b3; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+    .course-card h3 { margin: 16px 0 10px; color: #ffffff; font-size: 17px; line-height: 1.45; }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .course-badge.price {
+      background: rgba(22, 185, 120, 0.16);
+      border: 1px solid rgba(22, 185, 120, 0.35);
+      color: #6ee7b7;
+    }
+    .course-badge.duration {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+
+    .course-desc { margin: 0 0 14px; color: #b7cadf; font-size: 12.5px; line-height: 1.85; }
+    .course-outline-box {
+      margin-top: auto;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(6, 12, 28, 0.55);
+      border: 1px solid rgba(130, 178, 255, 0.12);
+    }
+    .course-outline-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+    .course-outline {
+      margin: 0;
+      padding-left: 16px;
+      color: #9cb3ce;
+      font-size: 11.5px;
+      line-height: 1.75;
+    }
+    .course-outline li::marker { color: var(--green); }
+
+    .course-card .course-arrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 16px; color: #5eead4; font-size: 12.5px; font-weight: 800;
+    }
     .course-card .course-arrow span { transition: transform .2s ease; }
     .course-card:hover .course-arrow span { transform: translateX(4px); }
 
-    .about-section { background: var(--paper); }
+    /* About Section */
+    .about-section {
+      background: linear-gradient(180deg, rgba(11, 20, 44, 0.65), rgba(8, 15, 34, 0.85));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
     .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: center; }
-    .about-visual { min-height: 330px; padding: 26px; border-radius: 28px; background: linear-gradient(145deg, #0b3445, #0d5c4a); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .about-visual::before, .about-visual::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; }
+    .about-visual {
+      min-height: 330px; padding: 26px; border-radius: 28px;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.24), transparent 55%), linear-gradient(145deg, #0b1b3a, #0b3a3f);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .about-visual::before, .about-visual::after { content: ""; position: absolute; border: 1px solid rgba(125, 211, 252, 0.2); border-radius: 50%; }
     .about-visual::before { width: 330px; height: 330px; }
     .about-visual::after { width: 240px; height: 240px; }
-    .about-logo { z-index: 1; width: 220px; padding: 24px; border-radius: 22px; background: white; box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+    .about-logo { z-index: 1; width: 220px; padding: 24px; border-radius: 22px; background: white; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
     .about-logo img { display: block; width: 100%; height: auto; }
     .about-copy .section-kicker { display: block; }
     .about-copy h2 { margin-top: 10px; }
     .about-copy p { color: var(--muted); font-size: 14px; line-height: 2.05; }
     .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-    .about-point { display: flex; align-items: center; gap: 9px; color: #34515b; font-size: 13px; font-weight: 700; }
-    .check { width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 22px; border-radius: 50%; background: #dff4e9; color: var(--green-dark); font-size: 12px; }
+    .about-point { display: flex; align-items: center; gap: 9px; color: #dbeafe; font-size: 13px; font-weight: 700; }
+    .check {
+      width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 22px;
+      border-radius: 50%; background: rgba(22, 185, 120, 0.2); color: #6ee7b7;
+      border: 1px solid rgba(22, 185, 120, 0.35); font-size: 12px;
+    }
 
     /* Registration Form Section */
     .register-card {
@@ -126,7 +521,9 @@
       padding: 36px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--white);
+      background: var(--surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow);
     }
     .form-grid {
@@ -136,29 +533,46 @@
     }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label { color: var(--navy); font-size: 13px; font-weight: 800; }
+    .form-field label { color: #d8e7f8; font-size: 13px; font-weight: 800; }
     .form-field input,
     .form-field select,
     .form-field textarea {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid #d5e4dc;
+      border: 1px solid rgba(130, 178, 255, 0.22);
       border-radius: 12px;
-      background: var(--paper);
-      color: var(--ink);
+      background: rgba(7, 13, 30, 0.8);
+      color: #f1f7ff;
       font: inherit;
       font-size: 13px;
       outline: none;
       transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
     }
+    .form-field select option {
+      background: #0a1328;
+      color: #f1f7ff;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #6d84a3; }
     .form-field textarea { min-height: 82px; resize: vertical; }
     .form-field input:focus,
     .form-field select:focus,
     .form-field textarea:focus {
-      background: var(--white);
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(21,155,98,.12);
+      background: rgba(9, 17, 38, 0.96);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
+    .selected-course-info {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(22, 185, 120, 0.12);
+      border: 1px solid rgba(22, 185, 120, 0.3);
+      color: #86efac;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .selected-course-info[hidden] { display: none; }
     .form-actions {
       margin-top: 22px;
       display: flex;
@@ -170,50 +584,68 @@
     .register-result {
       margin-top: 22px;
       padding: 20px 22px;
-      border: 1px solid #bfe7d2;
+      border: 1px solid rgba(22, 185, 120, 0.4);
       border-radius: 16px;
-      background: var(--mint);
-      color: var(--ink);
+      background: rgba(16, 52, 46, 0.55);
+      color: #e6f6ef;
       font-size: 13px;
     }
     .register-result[hidden] { display: none; }
-    .register-result.is-error { border-color: #f3b8b8; background: #fff4f4; }
-    .register-result.is-error h3 { color: #b42318; }
-    .register-result h3 { margin: 0 0 10px; color: var(--green-dark); font-size: 16px; }
+    .register-result.is-error { border-color: rgba(248, 113, 113, 0.45); background: rgba(69, 18, 25, 0.6); }
+    .register-result.is-error h3 { color: #fca5a5; }
+    .register-result h3 { margin: 0 0 10px; color: #6ee7b7; font-size: 16px; }
     .register-result dl {
       margin: 0;
       display: grid;
       grid-template-columns: 160px 1fr;
       gap: 6px 12px;
     }
-    .register-result dt { font-weight: 800; color: var(--navy); }
+    .register-result dt { font-weight: 800; color: #bae6fd; }
     .register-result dd { margin: 0; overflow-wrap: anywhere; }
 
     /* Contact Section */
-    .contact-section { background: var(--paper); }
+    .contact-section {
+      background: linear-gradient(180deg, rgba(10, 18, 40, 0.72), rgba(6, 11, 26, 0.85));
+      border-top: 1px solid var(--line);
+    }
     .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 820px; margin: 0 auto; }
-    .contact-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .contact-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+    .contact-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+    .contact-card h3 { margin: 0 0 8px; color: #ffffff; font-size: 16px; }
     .contact-card p { margin: 0; color: var(--muted); font-size: 13px; }
 
     .bottom-cta { padding: 60px 0; }
-    .cta-panel { padding: 42px 48px; border-radius: 26px; background: linear-gradient(110deg, var(--navy), #105244); color: white; display: flex; justify-content: space-between; align-items: center; gap: 24px; overflow: hidden; position: relative; }
-    .cta-panel::after { content: ""; position: absolute; right: 180px; top: -100px; width: 260px; height: 260px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; }
+    .cta-panel {
+      padding: 42px 48px; border-radius: 26px;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 45%), linear-gradient(115deg, #0d1f47, #0e4a47);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: white; display: flex; justify-content: space-between; align-items: center; gap: 24px; overflow: hidden; position: relative;
+      box-shadow: var(--shadow);
+    }
+    .cta-panel::after { content: ""; position: absolute; right: 180px; top: -100px; width: 260px; height: 260px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 50%; }
     .cta-panel h2 { color: white; margin: 0 0 8px; font-size: 27px; }
-    .cta-panel p { color: rgba(255,255,255,.72); margin: 0; font-size: 13px; }
-    .cta-panel .btn { position: relative; z-index: 1; flex: 0 0 auto; color: var(--navy); background: white; }
-    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #819098; font-size: 11px; }
+    .cta-panel p { color: rgba(255, 255, 255, .8); margin: 0; font-size: 13px; }
+    .cta-panel .btn { position: relative; z-index: 1; flex: 0 0 auto; color: #061426; background: #ffffff; }
+    .cta-panel .btn:hover { background: #e0f2fe; }
+
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #8399b4; font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .footer-brand { color: var(--navy); font-weight: 900; }
+    .footer-brand { color: #ffffff; font-weight: 900; }
 
     @media (max-width: 960px) {
-      .nav-links { gap: 18px; }
+      .nav-links { gap: 6px; }
+      .nav-links a { padding: 7px 10px; font-size: 13px; }
       .hero-grid { gap: 20px; grid-template-columns: 1fr .8fr; }
       .hero-art { min-height: 300px; }
       .orbit { width: 290px; }
       .hero-logo-card { width: 175px; min-height: 120px; }
       .hero-logo-card img { width: 145px; }
-      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .course-carousel { --slides-per-view: 2; }
       .about-grid { gap: 35px; }
     }
     @media (max-width: 760px) {
@@ -223,10 +655,18 @@
       .brand-copy strong { font-size: 12px; }
       .brand-copy span { font-size: 9px; }
       .menu-toggle { display: grid; place-items: center; }
-      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 16px 20px rgba(9,43,58,.06); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links {
+        display: none; position: absolute; top: 71px; left: 0; right: 0;
+        padding: 18px 22px 22px;
+        background: rgba(8, 15, 34, 0.96);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
+        flex-direction: column; align-items: stretch; gap: 10px;
+      }
       .nav-links.open { display: flex; }
-      .nav-links a { padding: 3px 0; }
-      .nav-links .nav-cta { text-align: center; padding: 10px 16px; }
+      .nav-links a { padding: 8px 12px; }
+      .nav-links a:hover { transform: translateX(4px); }
+      .nav-links .nav-cta { text-align: center; padding: 10px 16px; justify-content: center; }
       .hero { padding: 60px 0 55px; }
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       h1 { font-size: clamp(34px, 10vw, 45px); margin-top: 18px; }
@@ -237,7 +677,8 @@
       .float-tag.two { right: -2px; bottom: 28px; }
       .section { padding: 66px 0; }
       .section-head { margin-bottom: 28px; }
-      .course-grid { grid-template-columns: 1fr; gap: 13px; }
+      .course-carousel { --slides-per-view: 1; --slide-gap: 14px; }
+      .carousel-controls { justify-content: center; }
       .course-card { min-height: 0; padding: 21px; }
       .course-card h3 { margin-top: 13px; }
       .about-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -252,6 +693,107 @@
       .cta-panel h2 { font-size: 23px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
+    /* Universe Moving Earth & PowerPoint Morph Scroll Effects */
+    .universe-earth-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .universe-earth {
+      position: absolute;
+      top: 14%;
+      right: -90px;
+      width: clamp(240px, 28vw, 400px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #2563eb 0%, #0a4d8c 36%, #063260 68%, #021024 100%);
+      box-shadow:
+        inset -28px -24px 54px rgba(2, 6, 23, 0.88),
+        inset 10px 10px 26px rgba(125, 211, 252, 0.45),
+        0 0 65px rgba(56, 189, 248, 0.35),
+        0 0 120px rgba(22, 185, 120, 0.16);
+      opacity: 0.72;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      overflow: hidden;
+    }
+    .universe-earth::before {
+      content: "";
+      position: absolute;
+      inset: -6%;
+      background:
+        radial-gradient(ellipse 46% 32% at 28% 36%, rgba(34, 197, 94, 0.75) 0%, rgba(16, 185, 129, 0.35) 55%, transparent 72%),
+        radial-gradient(ellipse 38% 44% at 68% 58%, rgba(34, 197, 94, 0.7) 0%, rgba(16, 185, 129, 0.3) 55%, transparent 72%),
+        radial-gradient(ellipse 30% 24% at 52% 24%, rgba(74, 222, 128, 0.65) 0%, transparent 70%),
+        radial-gradient(ellipse 26% 30% at 18% 72%, rgba(52, 211, 153, 0.58) 0%, transparent 70%);
+      background-size: 200% 100%;
+      animation: earthSpin 28s linear infinite;
+      border-radius: 50%;
+    }
+    .universe-earth::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse 60% 14% at 40% 26%, rgba(255, 255, 255, 0.28), transparent 70%),
+        radial-gradient(ellipse 52% 12% at 65% 62%, rgba(255, 255, 255, 0.22), transparent 70%),
+        radial-gradient(circle at 30% 30%, transparent 52%, rgba(2, 6, 23, 0.78) 92%);
+      animation: earthClouds 20s linear infinite;
+    }
+    @keyframes earthSpin {
+      0% { transform: translateX(-22%) rotate(0deg); }
+      50% { transform: translateX(12%) rotate(6deg); }
+      100% { transform: translateX(-22%) rotate(0deg); }
+    }
+    @keyframes earthClouds {
+      0% { transform: translateX(6%); }
+      50% { transform: translateX(-8%); }
+      100% { transform: translateX(6%); }
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PowerPoint Morph Scroll Transition */
+    .morph-section {
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center top;
+    }
+    .morph-section.morph-pending {
+      opacity: 0.28;
+      transform: translateY(34px) scale(0.955);
+      filter: blur(2px);
+    }
+    .morph-section.morph-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .morph-item {
+      transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+    }
+    .morph-item.morph-pending {
+      opacity: 0.25;
+      transform: translateY(26px) scale(0.92);
+    }
+    .morph-item.morph-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -261,43 +803,53 @@
     .gw-chat-launcher {
       position: fixed; right: 24px; bottom: 24px; z-index: 1000;
       display: inline-flex; align-items: center; gap: 10px;
-      min-height: 58px; padding: 0 19px; border: 0; border-radius: 999px;
-      color: #fff; background: var(--green); cursor: pointer;
-      box-shadow: 0 14px 34px rgba(9,43,58,.24); font: inherit;
+      min-height: 58px; padding: 0 19px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px;
+      color: #fff; background: linear-gradient(135deg, var(--green), #0ea572); cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .45); font: inherit;
       font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease;
     }
-    .gw-chat-launcher:hover { transform: translateY(-3px); background: var(--green-dark); }
+    .gw-chat-launcher:hover { transform: translateY(-3px); background: linear-gradient(135deg, #1ed088, #12b886); }
     .gw-chat-launcher svg { width: 22px; height: 22px; flex: 0 0 22px; }
     .gw-chat-panel {
       position: fixed; right: 24px; bottom: 94px; z-index: 1001;
       display: flex; flex-direction: column; width: min(390px, calc(100vw - 28px));
       height: min(620px, calc(100vh - 125px)); min-height: 390px;
-      overflow: hidden; background: #fff; border: 1px solid #dfeae4;
-      border-radius: 22px; box-shadow: 0 24px 70px rgba(9,43,58,.23);
+      overflow: hidden; background: #0b142a; border: 1px solid var(--line);
+      border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
     }
     .gw-chat-panel[hidden] { display: none; }
     .gw-chat-head {
       display: flex; align-items: center; gap: 11px; padding: 15px 16px;
-      color: #fff; background: linear-gradient(110deg, var(--navy), #105244);
+      color: #fff; background: linear-gradient(110deg, #0d1f47, #0d4b46);
+      border-bottom: 1px solid var(--line);
     }
-    .gw-chat-avatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 14px; background: #fff; color: var(--green-dark); font-size: 13px; font-weight: 900; }
+    .gw-chat-avatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 14px; background: #fff; color: #0a5c41; font-size: 13px; font-weight: 900; }
     .gw-chat-head-copy { min-width: 0; flex: 1; }
     .gw-chat-head h2 { margin: 0; color: #fff; font-size: 15px; line-height: 1.4; }
-    .gw-chat-head p { margin: 2px 0 0; color: rgba(255,255,255,.76); font-size: 11px; line-height: 1.5; }
-    .gw-chat-close { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 11px; background: rgba(255,255,255,.13); color: #fff; font-size: 23px; cursor: pointer; }
-    .gw-chat-messages { flex: 1; overflow-y: auto; padding: 16px 13px 12px; background: #f7faf8; }
+    .gw-chat-head p { margin: 2px 0 0; color: rgba(255, 255, 255, .78); font-size: 11px; line-height: 1.5; }
+    .gw-chat-close { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 11px; background: rgba(255, 255, 255, .13); color: #fff; font-size: 23px; cursor: pointer; }
+    .gw-chat-messages { flex: 1; overflow-y: auto; padding: 16px 13px 12px; background: #070d1e; }
     .gw-chat-row { display: flex; margin: 0 0 11px; }
     .gw-chat-row.user { justify-content: flex-end; }
-    .gw-chat-bubble { max-width: 88%; padding: 10px 12px; border-radius: 15px 15px 15px 4px; background: #fff; border: 1px solid #e6eeea; color: #29434d; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .gw-chat-row.user .gw-chat-bubble { color: #fff; background: var(--green); border-color: var(--green); border-radius: 15px 15px 4px 15px; }
+    .gw-chat-bubble {
+      max-width: 88%; padding: 10px 12px; border-radius: 15px 15px 15px 4px;
+      background: #121f3d; border: 1px solid var(--line); color: #e2ecf8;
+      font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .gw-chat-row.user .gw-chat-bubble { color: #fff; background: var(--green-dark); border-color: var(--green); border-radius: 15px 15px 4px 15px; }
     .gw-chat-options { display: flex; flex-direction: column; gap: 7px; margin: -2px 0 13px 2px; max-width: 95%; }
-    .gw-chat-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 11px; border: 1px solid #d8e9df; border-radius: 12px; color: var(--navy); background: #fff; text-align: left; font: inherit; font-size: 11px; font-weight: 800; line-height: 1.55; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-    .gw-chat-option:hover { border-color: var(--green); background: #effaf4; }
-    .gw-chat-option span:last-child { color: var(--green-dark); flex: 0 0 auto; }
-    .gw-chat-disclaimer { padding: 7px 12px; color: #77878d; background: #fff; border-top: 1px solid #edf2ef; font-size: 9px; line-height: 1.6; }
-    .gw-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e7eeea; background: #fff; }
-    .gw-chat-input { min-width: 0; flex: 1; height: 42px; padding: 0 12px; border: 1px solid #dce8e1; border-radius: 12px; outline: none; color: var(--ink); font: inherit; font-size: 12px; }
-    .gw-chat-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(21,155,98,.1); }
+    .gw-chat-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+      padding: 9px 11px; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px;
+      color: #e6f2ff; background: #101d3b; text-align: left; font: inherit; font-size: 11px;
+      font-weight: 800; line-height: 1.55; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+    }
+    .gw-chat-option:hover { border-color: var(--green); background: rgba(22, 185, 120, 0.16); }
+    .gw-chat-option span:last-child { color: #6ee7b7; flex: 0 0 auto; }
+    .gw-chat-disclaimer { padding: 7px 12px; color: #8da3be; background: #0b142a; border-top: 1px solid var(--line); font-size: 9px; line-height: 1.6; }
+    .gw-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: #0b142a; }
+    .gw-chat-input { min-width: 0; flex: 1; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #060b18; color: #f1f7ff; font: inherit; font-size: 12px; }
+    .gw-chat-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, .14); }
     .gw-chat-send { width: 43px; height: 42px; flex: 0 0 43px; border: 0; border-radius: 12px; color: #fff; background: var(--green); font-size: 18px; cursor: pointer; }
     .gw-chat-send:hover { background: var(--green-dark); }
     @media (max-width: 680px) {
@@ -307,11 +859,13 @@
   </style>
 </head>
 <body>
+  <div class="universe-earth-layer" aria-hidden="true">
+    <div class="universe-earth" id="universeEarth"></div>
+  </div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Grow Wish home">
-        <img src="logo.png" alt="Grow Wish logo" />
-       
+        <img src="data:image/png;base64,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" alt="Grow Wish Computer Training Center logo" />
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
       <nav class="nav-links" id="mainNav" aria-label="Main navigation">
@@ -331,18 +885,20 @@
         <div>
           <div class="eyebrow">GROW YOUR DIGITAL SKILLS</div>
           <h1>Learn Today.<br /><span class="accent">Grow Tomorrow.</span></h1>
-          <p class="hero-lead">ကွန်ပျူတာနှင့် Digital Skill များကို စနစ်တကျ လေ့လာပြီး ပညာရေး၊ အလုပ်အကိုင်နှင့် နေ့စဉ်ဘဝတွင် ယုံကြည်မှုရှိရှိ အသုံးချနိုင်ရန် Grow Wish နှင့်အတူ စတင်လိုက်ပါ။</p>
+          <p class="hero-lead">ကွန်ပျူတာ၊ Digital Skill နှင့် ဘာသာစကားစွမ်းရည်များကို စနစ်တကျ လေ့လာပြီး ပညာရေး၊ အလုပ်အကိုင်နှင့် နေ့စဉ်ဘဝတွင် ယုံကြည်မှုရှိရှိ အသုံးချနိုင်ရန် Grow Wish နှင့်အတူ စတင်လိုက်ပါ။</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#categories">သင်တန်းများ ကြည့်ရန်&nbsp; →</a>
             <a class="btn btn-secondary" href="#register">Register Now</a>
           </div>
-          <div class="hero-note"><span></span> Skills for learners of different ages and levels</div>
+          <div class="hero-note"><span></span> Skills for learners of different ages and levels · 2-Month Courses</div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="orbit">
-            <div class="hero-logo-card"><img src="assets/logo.webp" alt="" /></div>
+            <div class="hero-logo-card">
+              <img src="data:image/png;base64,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" alt="Grow Wish Computer Training Center logo" />
+            </div>
           </div>
-          <div class="float-tag one">Computer Skills</div>
+          <div class="float-tag one">Computer &amp; Language Skills</div>
           <div class="float-tag two">Learn · Practice · Grow</div>
         </div>
       </div>
@@ -353,75 +909,261 @@
         <div class="section-head">
           <span class="section-kicker">COURSE CATEGORIES</span>
           <h2>Find the Right Course for You</h2>
-          <p>အခြေခံမှစ၍ ရည်မှန်းချက်နှင့် ကိုက်ညီသည့် သင်တန်းအမျိုးအစားကို ရွေးချယ်လေ့လာနိုင်ပါသည်။</p>
+          <p>အခြေခံမှစ၍ ရည်မှန်းချက်နှင့် ကိုက်ညီသည့် သင်တန်းအမျိုးအစားများကို သင်တန်းကြေး၊ ကြာချိန် (၂ လ) နှင့် သင်ခန်းစာအကြောင်းအရာများအလိုက် ရွေးချယ်လေ့လာနိုင်ပါသည်။</p>
         </div>
-        <div class="course-grid">
+        <div class="course-carousel" id="courseCarousel">
+          <div class="course-viewport">
+            <div class="course-grid" id="courseTrack">
           <article class="course-card">
             <div class="course-top"><div class="course-icon">⌨</div><span class="course-number">01</span></div>
             <h3>Office Basic</h3>
-            <p>ကွန်ပျူတာအခြေခံနှင့် ရုံးလုပ်ငန်းသုံး Office ဆိုင်ရာ အခြေခံကျွမ်းကျင်မှုများ။</p>
+            <div class="course-meta">
+              <span class="course-badge price">200,000 MMK</span>
+              <span class="course-badge duration">Duration: 1 Months 20 days</span>
+            </div>
+            <p class="course-desc">ကွန်ပျူတာအခြေခံနှင့် ရုံးလုပ်ငန်းသုံး Office ဆိုင်ရာ အခြေခံကျွမ်းကျင်မှုများကို လက်တွေ့အသုံးချနိုင်ရန် သင်ကြားပေးပါသည်။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Computer Fundamentals &amp; Windows OS</li>
+                <li>Myanmar &amp; English Typing Practice</li>
+                <li>Microsoft Word Document Formatting</li>
+                <li>Microsoft Excel Basics &amp; PowerPoint Slides</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Office Basic">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">▤</div><span class="course-number">02</span></div>
             <h3>Office Advance</h3>
-            <p>ရုံးလုပ်ငန်းများတွင် ပိုမိုထိရောက်စွာ အသုံးချနိုင်မည့် Advanced Office Skills။</p>
+            <div class="course-meta">
+              <span class="course-badge price">200,000 MMK</span>
+              <span class="course-badge duration">Duration: 1 Months</span>
+            </div>
+            <p class="course-desc">ရုံးလုပ်ငန်းများတွင် ပိုမိုမြန်ဆန်ထိရောက်စွာ အသုံးချနိုင်မည့် Advanced Office Skills နှင့် Data Management များ။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Advanced Word Styles, Mail Merge &amp; Reports</li>
+                <li>Excel Functions, PivotTables &amp; Data Analysis</li>
+                <li>PowerPoint Visual Design &amp; Presentations</li>
+                <li>Cloud Collaboration &amp; Office Productivity</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Office Advance">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">Ps</div><span class="course-number">03</span></div>
             <h3>Photoshop</h3>
-            <p>ဓာတ်ပုံပြင်ဆင်ခြင်း၊ Image Editing နှင့် Graphic Design အခြေခံများ။</p>
+            <div class="course-meta">
+              <span class="course-badge price">300,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">ဓာတ်ပုံပြင်ဆင်ခြင်း၊ Photo Retouching၊ Social Media Poster နှင့် Graphic Design အခြေခံများ။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Workspace, Layers, Masks &amp; Selections</li>
+                <li>Photo Retouching &amp; Color Correction</li>
+                <li>Poster, Banner &amp; Social Media Design</li>
+                <li>Typography, Blending &amp; Export Settings</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Photoshop">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">Ai</div><span class="course-number">04</span></div>
             <h3>Illustrator</h3>
-            <p>Vector Graphic၊ Logo နှင့် Illustration Design များကို လေ့လာရန်။</p>
+            <div class="course-meta">
+              <span class="course-badge price">300,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">Vector Graphic၊ Brand Logo၊ Packaging နှင့် Illustration Design များကို စနစ်တကျ ဖန်တီးတတ်စေရန်။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Pen Tool, Shapes &amp; Vector Fundamentals</li>
+                <li>Logo Design &amp; Brand Identity Concepts</li>
+                <li>Typography, Gradients &amp; Pattern Creation</li>
+                <li>Print-Ready Flyers, Cards &amp; Packaging</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Illustrator">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">⚙</div><span class="course-number">05</span></div>
             <h3>Computer Hardware and Software (PA+)</h3>
-            <p>ကွန်ပျူတာ၏ Hardware၊ Software နှင့် အခြေခံပြုပြင်ထိန်းသိမ်းမှုဆိုင်ရာ အသိပညာများ။</p>
+            <div class="course-meta">
+              <span class="course-badge price">250,000 MMK</span>
+              <span class="course-badge duration">Duration: 1 Months</span>
+            </div>
+            <p class="course-desc">ကွန်ပျူတာ၏ Hardware အစိတ်အပိုင်းများ၊ Windows/Software တပ်ဆင်ခြင်းနှင့် ပြုပြင်ထိန်းသိမ်းမှု ပညာရပ်များ။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>PC Components, Assembly &amp; BIOS Setup</li>
+                <li>OS Installation, Drivers &amp; Partitioning</li>
+                <li>Software Troubleshooting &amp; System Backup</li>
+                <li>Basic Networking &amp; Printer Setup</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Computer Hardware and Software (PA+)">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">％</div><span class="course-number">06</span></div>
             <h3>Excel for Accounting</h3>
-            <p>စာရင်းကိုင်လုပ်ငန်းများအတွက် Excel အသုံးချနည်းနှင့် စာရင်းဇယားများ။</p>
+            <div class="course-meta">
+              <span class="course-badge price">250,000 MMK</span>
+              <span class="course-badge duration">Duration: 1 Months</span>
+            </div>
+            <p class="course-desc">စာရင်းကိုင်လုပ်ငန်းများအတွက် Excel အသုံးချနည်း၊ ငွေစာရင်းဇယားများနှင့် Financial Reports ဖန်တီးမှု။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Accounting Templates &amp; Ledger Setup</li>
+                <li>VLOOKUP, XLOOKUP, SUMIFS &amp; IF Formulas</li>
+                <li>Cash Flow, Payroll &amp; Inventory Tracking</li>
+                <li>Income Statement &amp; Balance Sheet Charts</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Excel for Accounting">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">L</div><span class="course-number">07</span></div>
             <h3>LCCI Level 1 &amp; 2</h3>
-            <p>စာရင်းကိုင်ပညာကို Level 1 နှင့် Level 2 အလိုက် လေ့လာနိုင်ရန်။</p>
-            <a class="course-arrow" href="#register" data-select-course="LCCI Level 1 &amp; 2">Register course <span>→</span></a>
+            <div class="course-meta">
+              <span class="course-badge price">300,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months 15 days</span>
+            </div>
+            <p class="course-desc">စာရင်းကိုင်ပညာကို နိုင်ငံတကာစံနှုန်း Level 1 နှင့် Level 2 အလိုက် စာတွေ့လက်တွေ့ လေ့လာနိုင်ရန်။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Double-Entry Bookkeeping &amp; Journals</li>
+                <li>Trial Balance &amp; Bank Reconciliation</li>
+                <li>Adjustments, Depreciation &amp; Accruals</li>
+                <li>Final Accounts for Sole Traders &amp; Firms</li>
+              </ul>
+            </div>
+            <a class="course-arrow" href="#register" data-select-course="LCCI Level 1 & 2">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">⌘</div><span class="course-number">08</span></div>
             <h3>Web Foundation Class</h3>
-            <p>Website တည်ဆောက်မှုကို စတင်လေ့လာလိုသူများအတွက် Web အခြေခံများ။</p>
+            <div class="course-meta">
+              <span class="course-badge price">300,000 MMK</span>
+              <span class="course-badge duration">Duration: 1 Months</span>
+            </div>
+            <p class="course-desc">Website တည်ဆောက်မှုကို စတင်လေ့လာလိုသူများအတွက် Modern Web Design နှင့် Front-End အခြေခံများ။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>HTML5 Semantic Structure &amp; Forms</li>
+                <li>CSS3 Layouts, Flexbox &amp; Grid Systems</li>
+                <li>Responsive Mobile-First Web Design</li>
+                <li>JavaScript Basics &amp; Live Mini Project</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Web Foundation Class">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">✎</div><span class="course-number">09</span></div>
             <h3>Kids Office</h3>
-            <p>ကလေးများအတွက် Office အသုံးပြုမှုနှင့် ကွန်ပျူတာအခြေခံ လေ့လာမှု။</p>
-            <a class="course-arrow" href="#register" data-select-course="Kid Office">Register course <span>→</span></a>
+            <div class="course-meta">
+              <span class="course-badge price">150,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">ကလေးများအတွက် ကွန်ပျူတာအခြေခံ၊ စာစီစာရိုက်နှင့် ကျောင်းသင်ခန်းစာအထောက်အကူပြု Office အသုံးပြုမှု။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Safe Computer Use &amp; Keyboard Skills</li>
+                <li>Fun Typing Games &amp; File Management</li>
+                <li>Word Stories &amp; Homework Formatting</li>
+                <li>Creative PowerPoint Slides for Kids</li>
+              </ul>
+            </div>
+            <a class="course-arrow" href="#register" data-select-course="Kids Office">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">🎨</div><span class="course-number">10</span></div>
             <h3>Kids Painting</h3>
-            <p>ကလေးများ၏ ဖန်တီးနိုင်စွမ်းနှင့် အနုပညာစိတ်ကူးများကို လေ့ကျင့်ရန်။</p>
+            <div class="course-meta">
+              <span class="course-badge price">150,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">ကလေးများ၏ ဖန်တီးနိုင်စွမ်း၊ အရောင်အမြင်နှင့် Digital Art အနုပညာစိတ်ကူးများကို ပျော်ရွှင်စွာ လေ့ကျင့်ရန်။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Shapes, Brushes &amp; Digital Canvas Tools</li>
+                <li>Color Harmony &amp; Shading Basics</li>
+                <li>Cartoon Characters &amp; Nature Scenes</li>
+                <li>Kids Art Showcase Mini Project</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Kids Painting">Register course <span>→</span></a>
           </article>
+
           <article class="course-card">
             <div class="course-top"><div class="course-icon">&lt;/&gt;</div><span class="course-number">11</span></div>
             <h3>Kids Coding</h3>
-            <p>ကလေးများအတွက် Coding နှင့် အခြေခံ Computational Thinking ကို စတင်မိတ်ဆက်ရန်။</p>
+            <div class="course-meta">
+              <span class="course-badge price">150,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">ကလေးများအတွက် Coding၊ Logic တွေးခေါ်မှုနှင့် ကိုယ်ပိုင် Mini Game များ ဖန်တီးနိုင်ရန် မိတ်ဆက်သင်တန်း။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Computational Thinking &amp; Logic Puzzles</li>
+                <li>Block-Based Coding (Scratch) Basics</li>
+                <li>Animations, Loops &amp; Interactive Stories</li>
+                <li>Build Your First Mini Game Project</li>
+              </ul>
+            </div>
             <a class="course-arrow" href="#register" data-select-course="Kids Coding">Register course <span>→</span></a>
           </article>
+
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">中</div><span class="course-number">12</span></div>
+            <h3>Chinese Language</h3>
+            <div class="course-meta">
+              <span class="course-badge price">150,000 MMK</span>
+              <span class="course-badge duration">Duration: 2 Months</span>
+            </div>
+            <p class="course-desc">နေ့စဉ်သုံး တရုတ်စကားပြော၊ အသံထွက် (Pinyin) နှင့် လုပ်ငန်းခွင်သုံး တရုတ်ဘာသာစကား အခြေခံများကို စနစ်တကျ လေ့လာရန်။</p>
+            <div class="course-outline-box">
+              <div class="course-outline-title">Course Outline</div>
+              <ul class="course-outline">
+                <li>Pinyin Pronunciation &amp; Four Tones</li>
+                <li>Essential Daily &amp; Workplace Vocabulary</li>
+                <li>Practical Speaking &amp; Listening Dialogues</li>
+                <li>Basic Chinese Characters &amp; Reading</li>
+              </ul>
+            </div>
+            <a class="course-arrow" href="#register" data-select-course="Chinese Language">Register course <span>→</span></a>
+          </article>
+            </div>
+          </div>
+          <div class="carousel-controls" aria-label="Course slideshow controls">
+            <div class="carousel-nav">
+              <button class="carousel-btn" id="coursePrevBtn" type="button" aria-label="Previous course">‹</button>
+              <button class="carousel-btn" id="courseNextBtn" type="button" aria-label="Next course">›</button>
+              <button class="carousel-btn toggle-play" id="coursePlayBtn" type="button" aria-pressed="false">⏸ Pause</button>
+            </div>
+            <div class="carousel-dots" id="courseDots" role="tablist" aria-label="Course slide indicators"></div>
+            <div class="carousel-status" id="courseCounter">01 / 12</div>
+          </div>
         </div>
       </div>
     </section>
@@ -429,17 +1171,19 @@
     <section class="section about-section" id="about">
       <div class="container about-grid">
         <div class="about-visual">
-          <div class="about-logo"><img src="logo.png" alt="Grow Wish Computer Training Center logo" /></div>
+          <div class="about-logo">
+            <img src="data:image/png;base64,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" alt="Grow Wish Computer Training Center logo" />
+          </div>
         </div>
         <div class="about-copy">
           <span class="section-kicker">ABOUT GROW WISH</span>
           <h2>Build Skills with Grow Wish</h2>
-          <p>Grow Wish Computer Training Center သည် ကွန်ပျူတာနှင့် နည်းပညာဆိုင်ရာ ကျွမ်းကျင်မှုများကို စတင်လေ့လာလိုသူများအတွက် သင်တန်းအမျိုးအစားများကို စုစည်းပေးထားပါသည်။ Office အသုံးပြုမှု၊ Graphic Design၊ Accounting၊ Web နှင့် ကလေးများအတွက် သင်ယူမှုအစီအစဉ်များအထိ မိမိစိတ်ဝင်စားရာကို ရွေးချယ်လေ့လာနိုင်ပါသည်။</p>
+          <p>Grow Wish Computer Training Center သည် ကွန်ပျူတာ၊ နည်းပညာနှင့် ဘာသာစကားဆိုင်ရာ ကျွမ်းကျင်မှုများကို စတင်လေ့လာလိုသူများအတွက် ၂ လတာ သင်တန်းအမျိုးအစားများကို စုစည်းပေးထားပါသည်။ Office အသုံးပြုမှု၊ Graphic Design၊ Accounting၊ Web၊ Chinese Language နှင့် ကလေးများအတွက် သင်ယူမှုအစီအစဉ်များအထိ မိမိစိတ်ဝင်စားရာကို ရွေးချယ်လေ့လာနိုင်ပါသည်။</p>
           <div class="about-points">
             <div class="about-point"><span class="check">✓</span> Beginner to Advanced</div>
             <div class="about-point"><span class="check">✓</span> Office &amp; Digital Skills</div>
-            <div class="about-point"><span class="check">✓</span> Design &amp; Accounting</div>
-            <div class="about-point"><span class="check">✓</span> Learning for Kids</div>
+            <div class="about-point"><span class="check">✓</span> Design, Accounting &amp; Chinese</div>
+            <div class="about-point"><span class="check">✓</span> 2-Month Structured Courses</div>
           </div>
         </div>
       </div>
@@ -479,17 +1223,18 @@
                 <label for="regCourse">Course to Attend:</label>
                 <select id="regCourse" name="course" required>
                   <option value="">-- Select Course --</option>
-                  <option value="Office Basic">Office Basic</option>
-                  <option value="Office Advance">Office Advance</option>
-                  <option value="Photoshop">Photoshop</option>
-                  <option value="Illustrator">Illustrator</option>
-                  <option value="Computer Hardware and Software (PA+)">Computer Hardware and Software (PA+)</option>
-                  <option value="Excel for Accounting">Excel for Accounting</option>
-                  <option value="LCCI Level 1 &amp; 2">LCCI Level 1 &amp; 2</option>
-                  <option value="Web Foundation Class">Web Foundation Class</option>
-                  <option value="Kid Office">Kid Office</option>
-                  <option value="Kids Painting">Kids Painting</option>
-                  <option value="Kids Coding">Kids Coding</option>
+                  <option value="Office Basic">Office Basic (200,000 MMK · 2 Months)</option>
+                  <option value="Office Advance">Office Advance (200,000 MMK · 2 Months)</option>
+                  <option value="Photoshop">Photoshop (300,000 MMK · 2 Months)</option>
+                  <option value="Illustrator">Illustrator (300,000 MMK · 2 Months)</option>
+                  <option value="Computer Hardware and Software (PA+)">Computer Hardware and Software (PA+) (300,000 MMK · 2 Months)</option>
+                  <option value="Excel for Accounting">Excel for Accounting (300,000 MMK · 2 Months)</option>
+                  <option value="LCCI Level 1 & 2">LCCI Level 1 &amp; 2 (300,000 MMK · 2 Months)</option>
+                  <option value="Web Foundation Class">Web Foundation Class (300,000 MMK · 2 Months)</option>
+                  <option value="Kids Office">Kids Office (150,000 MMK · 2 Months)</option>
+                  <option value="Kids Painting">Kids Painting (150,000 MMK · 2 Months)</option>
+                  <option value="Kids Coding">Kids Coding (150,000 MMK · 2 Months)</option>
+                  <option value="Chinese Language">Chinese Language (300,000 MMK · 2 Months)</option>
                 </select>
               </div>
               <div class="form-field">
@@ -497,6 +1242,7 @@
                 <input id="regTime" name="time" type="text" required placeholder="e.g. 9:00 AM - 11:00 AM" />
               </div>
             </div>
+            <div class="selected-course-info" id="selectedCourseInfo" hidden></div>
             <div class="form-actions">
               <button class="btn btn-primary" type="submit" id="regSubmitBtn">Submit Registration</button>
               <button class="btn btn-secondary" type="reset" id="regResetBtn">Clear</button>
@@ -527,8 +1273,8 @@
           </div>
           <div class="contact-card">
             <h3>Phone</h3>
-            <p>09-787460897 </p>
-            <p>09-889687791 </p>
+            <p>09-787460897</p>
+            <p>09-889687791</p>
           </div>
         </div>
       </div>
@@ -579,6 +1325,105 @@
   </div>
 
   <script>
+    const COURSE_CATALOG = [
+      {
+        name: 'Office Basic',
+        price: '200,000 MMK',
+        duration: '2 Months',
+        aliases: ['office basic', 'basic office', 'basic', 'office အခြေခံ'],
+        description: 'ကွန်ပျူတာအခြေခံနှင့် ရုံးလုပ်ငန်းသုံး Office ဆိုင်ရာ အခြေခံကျွမ်းကျင်မှုများကို လေ့လာနိုင်ပါသည်။',
+        outline: ['Computer Fundamentals & Windows OS', 'Myanmar & English Typing Practice', 'Microsoft Word Document Formatting', 'Microsoft Excel Basics & PowerPoint Slides']
+      },
+      {
+        name: 'Office Advance',
+        price: '200,000 MMK',
+        duration: '2 Months',
+        aliases: ['office advance', 'office advanced', 'advanced office', 'advance', 'office အဆင့်မြင့်'],
+        description: 'ရုံးလုပ်ငန်းများတွင် ပိုမိုထိရောက်စွာ အသုံးချနိုင်မည့် Advanced Office Skills များကို လေ့လာနိုင်ပါသည်။',
+        outline: ['Advanced Word Styles, Mail Merge & Reports', 'Excel Functions, PivotTables & Data Analysis', 'PowerPoint Visual Design & Presentations', 'Cloud Collaboration & Office Productivity']
+      },
+      {
+        name: 'Photoshop',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['photoshop', 'adobe photoshop', 'ps'],
+        description: 'ဓာတ်ပုံပြင်ဆင်ခြင်း၊ Image Editing နှင့် Graphic Design အခြေခံများကို လေ့လာနိုင်ပါသည်။',
+        outline: ['Workspace, Layers, Masks & Selections', 'Photo Retouching & Color Correction', 'Poster, Banner & Social Media Design', 'Typography, Blending & Export Settings']
+      },
+      {
+        name: 'Illustrator',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['illustrator', 'adobe illustrator', 'ai'],
+        description: 'Vector Graphic၊ Logo နှင့် Illustration Design များကို လေ့လာနိုင်ပါသည်။',
+        outline: ['Pen Tool, Shapes & Vector Fundamentals', 'Logo Design & Brand Identity Concepts', 'Typography, Gradients & Pattern Creation', 'Print-Ready Flyers, Cards & Packaging']
+      },
+      {
+        name: 'Computer Hardware and Software (PA+)',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['pa+', 'pa plus', 'hardware', 'software', 'computer hardware', 'computer hardware and software'],
+        description: 'ကွန်ပျူတာ၏ Hardware၊ Software နှင့် အခြေခံပြုပြင်ထိန်းသိမ်းမှုဆိုင်ရာ အသိပညာများကို လေ့လာနိုင်ပါသည်။',
+        outline: ['PC Components, Assembly & BIOS Setup', 'OS Installation, Drivers & Partitioning', 'Software Troubleshooting & System Backup', 'Basic Networking & Printer Setup']
+      },
+      {
+        name: 'Excel for Accounting',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['excel for accounting', 'excel accounting', 'accounting excel', 'accounting'],
+        description: 'စာရင်းကိုင်လုပ်ငန်းများအတွက် Excel အသုံးချနည်းနှင့် စာရင်းဇယားများကို လေ့လာနိုင်ပါသည်။',
+        outline: ['Accounting Templates & Ledger Setup', 'VLOOKUP, XLOOKUP, SUMIFS & IF Formulas', 'Cash Flow, Payroll & Inventory Tracking', 'Income Statement & Balance Sheet Charts']
+      },
+      {
+        name: 'LCCI Level 1 & 2',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['lcci', 'lcci level 1', 'lcci level 2', 'level 1', 'level 2'],
+        description: 'စာရင်းကိုင်ပညာကို Level 1 နှင့် Level 2 အလိုက် လေ့လာနိုင်ပါသည်။',
+        outline: ['Double-Entry Bookkeeping & Journals', 'Trial Balance & Bank Reconciliation', 'Adjustments, Depreciation & Accruals', 'Final Accounts for Sole Traders & Firms']
+      },
+      {
+        name: 'Web Foundation Class',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['web foundation', 'web foundation class', 'web', 'website', 'web design', 'html'],
+        description: 'Website တည်ဆောက်မှုကို စတင်လေ့လာလိုသူများအတွက် Web အခြေခံများကို မိတ်ဆက်ပေးပါသည်။',
+        outline: ['HTML5 Semantic Structure & Forms', 'CSS3 Layouts, Flexbox & Grid Systems', 'Responsive Mobile-First Web Design', 'JavaScript Basics & Live Mini Project']
+      },
+      {
+        name: 'Kids Office',
+        price: '150,000 MMK',
+        duration: '2 Months',
+        aliases: ['kid office', 'kids office'],
+        description: 'ကလေးများအတွက် Office အသုံးပြုမှုနှင့် ကွန်ပျူတာအခြေခံ လေ့လာမှုဖြစ်ပါသည်။',
+        outline: ['Safe Computer Use & Keyboard Skills', 'Fun Typing Games & File Management', 'Word Stories & Homework Formatting', 'Creative PowerPoint Slides for Kids']
+      },
+      {
+        name: 'Kids Painting',
+        price: '150,000 MMK',
+        duration: '2 Months',
+        aliases: ['kids painting', 'painting', 'ပန်းချီ'],
+        description: 'ကလေးများ၏ ဖန်တီးနိုင်စွမ်းနှင့် အနုပညာစိတ်ကူးများကို လေ့ကျင့်ပေးရန် ရည်ရွယ်ပါသည်။',
+        outline: ['Shapes, Brushes & Digital Canvas Tools', 'Color Harmony & Shading Basics', 'Cartoon Characters & Nature Scenes', 'Kids Art Showcase Mini Project']
+      },
+      {
+        name: 'Kids Coding',
+        price: '150,000 MMK',
+        duration: '2 Months',
+        aliases: ['kids coding', 'coding', 'scratch'],
+        description: 'ကလေးများအတွက် Coding နှင့် အခြေခံ Computational Thinking ကို စတင်မိတ်ဆက်ပေးပါသည်။',
+        outline: ['Computational Thinking & Logic Puzzles', 'Block-Based Coding (Scratch) Basics', 'Animations, Loops & Interactive Stories', 'Build Your First Mini Game Project']
+      },
+      {
+        name: 'Chinese Language',
+        price: '300,000 MMK',
+        duration: '2 Months',
+        aliases: ['chinese', 'china', 'chinese language', 'china language', 'တရုတ်စာ', 'တရုတ်ဘာသာ'],
+        description: 'နေ့စဉ်သုံး တရုတ်စကားပြော၊ အသံထွက် (Pinyin) နှင့် လုပ်ငန်းခွင်သုံး တရုတ်ဘာသာစကား အခြေခံများကို စနစ်တကျ လေ့လာနိုင်ပါသည်။',
+        outline: ['Pinyin Pronunciation & Four Tones', 'Essential Daily & Workplace Vocabulary', 'Practical Speaking & Listening Dialogues', 'Basic Chinese Characters & Reading']
+      }
+    ];
+
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
     menuToggle.addEventListener('click', () => {
@@ -598,13 +1443,33 @@
     // Prefill selected course from course cards and render Register Form summary.
     const regForm = document.getElementById('courseRegisterForm');
     const regCourse = document.getElementById('regCourse');
+    const selectedCourseInfo = document.getElementById('selectedCourseInfo');
     const regResult = document.getElementById('registerResult');
     const regSummaryList = document.getElementById('registerSummaryList');
     const regResetBtn = document.getElementById('regResetBtn');
 
+    function updateSelectedCourseInfo() {
+      if (!regCourse || !selectedCourseInfo) return;
+      const found = COURSE_CATALOG.find(c => c.name === regCourse.value);
+      if (!found) {
+        selectedCourseInfo.hidden = true;
+        selectedCourseInfo.textContent = '';
+        return;
+      }
+      selectedCourseInfo.hidden = false;
+      selectedCourseInfo.textContent = `ရွေးချယ်ထားသော သင်တန်း: ${found.name} — သင်တန်းကြေး ${found.price} · ကြာချိန် ${found.duration}`;
+    }
+
+    if (regCourse) {
+      regCourse.addEventListener('change', updateSelectedCourseInfo);
+    }
+
     document.querySelectorAll('[data-select-course]').forEach(link => {
       link.addEventListener('click', () => {
-        if (regCourse) regCourse.value = link.dataset.selectCourse;
+        if (regCourse) {
+          regCourse.value = link.dataset.selectCourse;
+          updateSelectedCourseInfo();
+        }
       });
     });
 
@@ -617,6 +1482,10 @@
         event.preventDefault();
         if (!regForm.reportValidity()) return;
 
+        const chosenCourse = COURSE_CATALOG.find(c => c.name === regCourse.value.trim());
+        const coursePrice = chosenCourse ? chosenCourse.price : '';
+        const courseDuration = chosenCourse ? chosenCourse.duration : '2 Months';
+
         const fields = [
           ['Name', document.getElementById('regName').value.trim()],
           ['NRC No', document.getElementById('regNrc').value.trim()],
@@ -624,6 +1493,7 @@
           ['Address', document.getElementById('regAddress').value.trim()],
           ['Ph', document.getElementById('regPhone').value.trim()],
           ['Course to Attend', regCourse.value.trim()],
+          ['Course Fee / Duration', coursePrice ? `${coursePrice} (${courseDuration})` : courseDuration],
           ['Time', document.getElementById('regTime').value.trim()]
         ];
 
@@ -635,7 +1505,9 @@
           Address: fields[3][1],
           Phone: fields[4][1],
           'Course to Attend': fields[5][1],
-          Time: fields[6][1]
+          'Course Fee': coursePrice,
+          Duration: courseDuration,
+          Time: fields[7][1]
         };
 
         if (regSubmitBtn) {
@@ -666,6 +1538,7 @@
             regStatusMsg.textContent = 'သင့်စာရင်းသွင်းမှုအချက်အလက်များကို lainlahkun@gmail.com သို့ ပေးပို့ပြီးပါပြီ။';
           }
           regForm.reset();
+          updateSelectedCourseInfo();
         } catch (err) {
           regResult.classList.add('is-error');
           if (regResultTitle) regResultTitle.textContent = 'Submission Failed';
@@ -695,11 +1568,12 @@
           regResult.classList.remove('is-error');
           if (regStatusMsg) regStatusMsg.textContent = '';
           regSummaryList.innerHTML = '';
+          setTimeout(updateSelectedCourseInfo, 0);
         });
       }
     }
 
-    // Grow Wish Assistant: client-side demo conversation and registration flow.
+    // Grow Wish Assistant: client-side conversation and registration flow.
     (() => {
       const launcher = document.getElementById('gwChatLauncher');
       const panel = document.getElementById('gwChatPanel');
@@ -709,20 +1583,7 @@
       const input = document.getElementById('gwChatInput');
       if (!launcher || !panel || !messages || !form || !input) return;
 
-      const courses = [
-        { name: 'Office Basic', aliases: ['office basic', 'basic office', 'basic', 'office အခြေခံ'], description: 'ကွန်ပျူတာအခြေခံနှင့် ရုံးလုပ်ငန်းသုံး Office ဆိုင်ရာ အခြေခံကျွမ်းကျင်မှုများကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'Office Advance', aliases: ['office advance', 'office advanced', 'advanced office', 'advance', 'office အဆင့်မြင့်'], description: 'ရုံးလုပ်ငန်းများတွင် ပိုမိုထိရောက်စွာ အသုံးချနိုင်မည့် Advanced Office Skills များကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'Photoshop', aliases: ['photoshop', 'adobe photoshop', 'ps'], description: 'ဓာတ်ပုံပြင်ဆင်ခြင်း၊ Image Editing နှင့် Graphic Design အခြေခံများကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'Illustrator', aliases: ['illustrator', 'adobe illustrator'], description: 'Vector Graphic၊ Logo နှင့် Illustration Design များကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'Computer Hardware and Software (PA+)', aliases: ['pa+', 'pa plus', 'hardware', 'software', 'computer hardware', 'computer hardware and software'], description: 'ကွန်ပျူတာ၏ Hardware၊ Software နှင့် အခြေခံပြုပြင်ထိန်းသိမ်းမှုဆိုင်ရာ အသိပညာများကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'Excel for Accounting', aliases: ['excel for accounting', 'excel accounting', 'accounting excel', 'accounting'], description: 'စာရင်းကိုင်လုပ်ငန်းများအတွက် Excel အသုံးချနည်းနှင့် စာရင်းဇယားများကို လေ့လာနိုင်ပါသည်။' },
-        { name: 'LCCI Level 1 & 2', aliases: ['lcci', 'lcci level 1', 'lcci level 2', 'level 1', 'level 2'], description: 'စာရင်းကိုင်ပညာကို Level 1 နှင့် Level 2 အလိုက် လေ့လာနိုင်ပါသည်။' },
-        { name: 'Web Foundation Class', aliases: ['web foundation', 'web foundation class', 'web', 'website', 'web design', 'html'], description: 'Website တည်ဆောက်မှုကို စတင်လေ့လာလိုသူများအတွက် Web အခြေခံများကို မိတ်ဆက်ပေးပါသည်။' },
-        { name: 'Kid Office', aliases: ['kid office', 'kids office'], description: 'ကလေးများအတွက် Office အသုံးပြုမှုနှင့် ကွန်ပျူတာအခြေခံ လေ့လာမှုဖြစ်ပါသည်။' },
-        { name: 'Kids Painting', aliases: ['kids painting', 'painting', 'ပန်းချီ'], description: 'ကလေးများ၏ ဖန်တီးနိုင်စွမ်းနှင့် အနုပညာစိတ်ကူးများကို လေ့ကျင့်ပေးရန် ရည်ရွယ်ပါသည်။' },
-        { name: 'Kids Coding', aliases: ['kids coding', 'coding', 'scratch'], description: 'ကလေးများအတွက် Coding နှင့် အခြေခံ Computational Thinking ကို စတင်မိတ်ဆက်ပေးပါသည်။' }
-      ];
-
+      const courses = COURSE_CATALOG;
       let registration = null;
       let greeted = false;
 
@@ -772,7 +1633,7 @@
       function showCourses() {
         registration = null;
         addMessage('Grow Wish တွင် ဖွင့်လှစ်ထားသော သင်တန်းအမျိုးအစားများမှာ အောက်ပါအတိုင်း ဖြစ်ပါတယ်။ စိတ်ဝင်စားသော သင်တန်းကို ရွေးချယ်ပါ။');
-        addOptions(courses.map(course => ({ label: course.name, action: () => showCourse(course) })));
+        addOptions(courses.map(course => ({ label: `${course.name} (${course.price})`, action: () => showCourse(course) })));
         addOptions([
           { label: 'သင်တန်းအပ်နှံရန်', action: startRegistration },
           { label: 'Main Menu', action: mainMenu }
@@ -780,7 +1641,8 @@
       }
       function showCourse(course) {
         registration = null;
-        addMessage(`${course.name}\n${course.description}\n\nသင်တန်းကြေးနှင့် အတန်းချိန်အသေးစိတ်ကို လက်ရှိ website တွင် မဖော်ပြထားသေးပါ။ အသေးစိတ်ကို Grow Wish ဝန်ထမ်းထံ အတည်ပြုမေးမြန်းနိုင်ပါသည်။`);
+        const outlineText = course.outline.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+        addMessage(`${course.name}\nသင်တန်းကြေး: ${course.price}\nသင်တန်းကာလ: ${course.duration} (၂ လ)\n\n${course.description}\n\nCourse Outline:\n${outlineText}`);
         addOptions([
           { label: `${course.name} အပ်နှံရန်`, action: () => startRegistration(course.name) },
           { label: 'အခြားသင်တန်းများ ကြည့်ရန်', action: showCourses },
@@ -789,7 +1651,7 @@
       }
       function showLocation() {
         registration = null;
-        addMessage('📍 တည်နေရာ\nMyitkyina၊ Njang Dung၊ Sum Pra Bum Road၊ ဇေယျာမင်းဆီဆိုင်အနီး။\n\n☎️ ဆက်သွယ်ရန်\nဖုန်းနံပါတ်ကို website တွင် မထည့်ရသေးပါ။ ဖုန်းနံပါတ်နှင့် အခြားဆက်သွယ်ရန်အချက်အလက်များ ရရှိပါက ဤနေရာတွင် ထည့်သွင်းနိုင်ပါသည်။');
+        addMessage('📍 တည်နေရာ\nMyitkyina၊ Njang Dung၊ Sum Pra Bum Road၊ ဇေယျာမင်းဆီဆိုင်အနီး။\n\n☎️ ဆက်သွယ်ရန် ဖုန်းနံပါတ်များ\n09-787460897\n09-889687791');
         addOptions([
           { label: 'သင်တန်းအချက်အလက်များ', action: showCourses },
           { label: 'သင်တန်းအပ်နှံရန်', action: startRegistration },
@@ -811,7 +1673,9 @@
       }
       function showRegistrationSummary() {
         registration.step = 'confirm';
-        addMessage(`အပ်နှံမှုအချက်အလက်များကို စစ်ဆေးပေးပါ။\n\nအမည်: ${registration.name}\nဖုန်းနံပါတ်: ${registration.phone}\nသင်တန်း: ${registration.course}\nအတန်းချိန်: ${registration.schedule}\n\nအချက်အလက်များ မှန်ကန်ပါသလား။`);
+        const found = courses.find(c => c.name === registration.course);
+        const feeLine = found ? `\nသင်တန်းကြေး/ကာလ: ${found.price} (${found.duration})` : '';
+        addMessage(`အပ်နှံမှုအချက်အလက်များကို စစ်ဆေးပေးပါ။\n\nအမည်: ${registration.name}\nဖုန်းနံပါတ်: ${registration.phone}\nသင်တန်း: ${registration.course}${feeLine}\nအတန်းချိန်: ${registration.schedule}\n\nအချက်အလက်များ မှန်ကန်ပါသလား။`);
         addOptions([
           { label: 'အချက်အလက်များ မှန်ကန်ပါသည်', action: confirmRegistration },
           { label: 'ပြင်ဆင်ရန်', action: showEditOptions }
@@ -823,7 +1687,7 @@
         addOptions([
           { label: 'အမည် ပြင်ဆင်ရန်', action: () => askEdit('name', 'အမည်အသစ်ကို ရိုက်ထည့်ပေးပါ။') },
           { label: 'ဖုန်းနံပါတ် ပြင်ဆင်ရန်', action: () => askEdit('phone', 'ဖုန်းနံပါတ်အသစ်ကို ရိုက်ထည့်ပေးပါ။') },
-          { label: 'သင်တန်း ပြင်ဆင်ရန်', action: () => { registration.step = 'course'; registration.editing = true; addMessage('တက်ရောက်လိုသော သင်တန်းကို ရွေးချယ်ပါ သို့မဟုတ် အမည်ရိုက်ထည့်ပါ။'); addOptions(courses.map(c => ({ label: c.name, action: () => { registration.course = c.name; registration.editing = false; showRegistrationSummary(); } }))); } },
+          { label: 'သင်တန်း ပြင်ဆင်ရန်', action: () => { registration.step = 'course'; registration.editing = true; addMessage('တက်ရောက်လိုသော သင်တန်းကို ရွေးချယ်ပါ သို့မဟုတ် အမည်ရိုက်ထည့်ပါ။'); addOptions(courses.map(c => ({ label: `${c.name} (${c.price})`, action: () => { registration.course = c.name; registration.editing = false; showRegistrationSummary(); } }))); } },
           { label: 'အတန်းချိန် ပြင်ဆင်ရန်', action: () => askEdit('schedule', 'အတန်းချိန်အသစ်ကို ရိုက်ထည့်ပေးပါ။') }
         ]);
       }
@@ -834,12 +1698,15 @@
       }
       async function confirmRegistration() {
         if (!registration) return;
+        const found = courses.find(c => c.name === registration.course);
         const payload = {
           _subject: `New Chat Registration - ${registration.course} (${registration.name})`,
           Source: 'Website Chat Assistant',
           Name: registration.name,
           Phone: registration.phone,
           'Course to Attend': registration.course,
+          'Course Fee': found ? found.price : '',
+          Duration: found ? found.duration : '2 Months',
           Time: registration.schedule
         };
         registration = null;
@@ -888,12 +1755,12 @@
           if (registration.course) { registration.step = 'schedule'; addMessage(`ရွေးချယ်ထားသော သင်တန်း: ${registration.course}\n၃။ တက်ရောက်လိုသည့် အချိန်/အတန်းချိန်ကို ရိုက်ထည့်ပေးပါ။`); return; }
           registration.step = 'course';
           addMessage('၃။ တက်ရောက်လိုသည့် သင်တန်းအမည်ကို ရွေးချယ်ပါ။');
-          addOptions(courses.map(course => ({ label: course.name, action: () => { registration.course = course.name; registration.step = 'schedule'; addMessage(`ရွေးချယ်ထားသော သင်တန်း: ${course.name}\n၄။ တက်ရောက်လိုသည့် အချိန်/အတန်းချိန်ကို ရိုက်ထည့်ပေးပါ။`); } })));
+          addOptions(courses.map(course => ({ label: `${course.name} (${course.price})`, action: () => { registration.course = course.name; registration.step = 'schedule'; addMessage(`ရွေးချယ်ထားသော သင်တန်း: ${course.name}\n၄။ တက်ရောက်လိုသည့် အချိန်/အတန်းချိန်ကို ရိုက်ထည့်ပေးပါ။`); } })));
           return;
         }
         if (registration.step === 'course') {
           const course = matchCourse(value);
-          if (!course) { addMessage('သင်တန်းအမည်ကို မတွေ့ပါ။ အောက်ပါသင်တန်းများထဲမှ ရွေးချယ်ပေးပါ။'); addOptions(courses.map(c => ({ label: c.name, action: () => { registration.course = c.name; registration.step = 'schedule'; addMessage(`ရွေးချယ်ထားသော သင်တန်း: ${c.name}\n၄။ တက်ရောက်လိုသည့် အချိန်/အတန်းချိန်ကို ရိုက်ထည့်ပေးပါ။`); } }))); return; }
+          if (!course) { addMessage('သင်တန်းအမည်ကို မတွေ့ပါ။ အောက်ပါသင်တန်းများထဲမှ ရွေးချယ်ပေးပါ။'); addOptions(courses.map(c => ({ label: `${c.name} (${c.price})`, action: () => { registration.course = c.name; registration.step = 'schedule'; addMessage(`ရွေးချယ်ထားသော သင်တန်း: ${c.name}\n၄။ တက်ရောက်လိုသည့် အချိန်/အတန်းချိန်ကို ရိုက်ထည့်ပေးပါ။`); } }))); return; }
           registration.course = course.name;
           if (registration.editing) { registration.editing = false; showRegistrationSummary(); return; }
           registration.step = 'schedule';
@@ -931,7 +1798,7 @@
         if (/(မင်္ဂလာပါ|မင်္ဂလာ|hello|hi\b|hey\b|ဟယ်လို)/i.test(q)) { mainMenu(); return; }
         if (/(အပ်နှံ|သင်တန်းတက်|register|registration|enroll|enrol)/i.test(q)) { startRegistration(); return; }
         if (/(တည်နေရာ|လိပ်စာ|ဘယ်မှာ|ဆက်သွယ်|ဖုန်းနံပါတ်|location|contact|address)/i.test(q)) { showLocation(); return; }
-        if (/(သင်တန်း|course|အတန်း|ဘာတွေသင်)/i.test(q)) {
+        if (/(သင်တန်း|course|အတန်း|ဘာတွေသင်|ဈေး|price|fee|ကြာချိန်|duration)/i.test(q)) {
           const found = matchCourse(text);
           if (found) { showCourse(found); return; }
           showCourses(); return;
@@ -965,8 +1832,218 @@
         handleText(value);
       });
     })();
+    // PowerPoint Morph scroll transitions & moving Earth parallax
+    (() => {
+      const earth = document.getElementById('universeEarth');
+      const sections = Array.from(document.querySelectorAll('main > section'));
+      const cards = Array.from(document.querySelectorAll('.contact-card, .register-card, .about-visual, .about-copy'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        sections.forEach((sec, idx) => {
+          sec.classList.add('morph-section');
+          if (idx > 0) sec.classList.add('morph-pending');
+          else sec.classList.add('morph-active');
+        });
+
+        cards.forEach((card, idx) => {
+          card.classList.add('morph-item', 'morph-pending');
+          card.style.transitionDelay = `${(idx % 3) * 70}ms`;
+        });
+
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('morph-pending');
+              entry.target.classList.add('morph-active');
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        sections.forEach(sec => sectionObserver.observe(sec));
+
+        const cardObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('morph-pending');
+              entry.target.classList.add('morph-active');
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+        cards.forEach(card => cardObserver.observe(card));
+      }
+
+      if (earth && !reducedMotion) {
+        let ticking = false;
+        const updateEarthMorph = () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          const moveX = -progress * 48;
+          const moveY = Math.sin(progress * Math.PI) * 32;
+          const scale = 1 - progress * 0.18 + Math.sin(progress * Math.PI) * 0.08;
+          const rotate = progress * 24;
+          earth.style.transform = `translate3d(${moveX}vw, ${moveY}vh, 0) scale(${scale.toFixed(3)}) rotate(${rotate.toFixed(1)}deg)`;
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateEarthMorph);
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    })();
+    // Course Categories Auto-Looping Slideshow
+    (() => {
+      const carousel = document.getElementById('courseCarousel');
+      const track = document.getElementById('courseTrack');
+      const prevBtn = document.getElementById('coursePrevBtn');
+      const nextBtn = document.getElementById('courseNextBtn');
+      const playBtn = document.getElementById('coursePlayBtn');
+      const dotsWrap = document.getElementById('courseDots');
+      const counter = document.getElementById('courseCounter');
+      if (!carousel || !track || !prevBtn || !nextBtn || !playBtn || !dotsWrap || !counter) return;
+
+      const slides = Array.from(track.querySelectorAll('.course-card'));
+      const total = slides.length;
+      if (total === 0) return;
+
+      let currentIndex = 0;
+      let isPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isHovered = false;
+      let timerId = null;
+
+      function getPerView() {
+        const val = parseInt(getComputedStyle(carousel).getPropertyValue('--slides-per-view'), 10);
+        return Number.isFinite(val) && val > 0 ? val : 3;
+      }
+
+      function getMaxStartIndex() {
+        return Math.max(0, total - getPerView());
+      }
+
+      function renderDots() {
+        const maxIdx = getMaxStartIndex();
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i <= maxIdx; i += 1) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          dot.addEventListener('click', () => {
+            goTo(i);
+            restartTimer();
+          });
+          dotsWrap.appendChild(dot);
+        }
+      }
+
+      function updatePosition() {
+        const maxIdx = getMaxStartIndex();
+        if (currentIndex > maxIdx) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = maxIdx;
+
+        const firstCard = slides[0];
+        const gap = parseFloat(getComputedStyle(track).gap || '20') || 20;
+        const stepWidth = firstCard.getBoundingClientRect().width + gap;
+        track.style.transform = `translate3d(${-currentIndex * stepWidth}px, 0, 0)`;
+
+        const dots = dotsWrap.querySelectorAll('.carousel-dot');
+        if (dots.length !== maxIdx + 1) {
+          renderDots();
+        } else {
+          dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+        }
+
+        const displayNum = String(currentIndex + 1).padStart(2, '0');
+        const totalNum = String(maxIdx + 1).padStart(2, '0');
+        counter.textContent = `${displayNum} / ${totalNum}`;
+      }
+
+      function goTo(index) {
+        const maxIdx = getMaxStartIndex();
+        if (index > maxIdx) currentIndex = 0;
+        else if (index < 0) currentIndex = maxIdx;
+        else currentIndex = index;
+        updatePosition();
+      }
+
+      function nextSlide() {
+        goTo(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goTo(currentIndex - 1);
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (!isPlaying || isHovered) return;
+        timerId = setInterval(nextSlide, 3600);
+      }
+
+      function restartTimer() {
+        stopTimer();
+        startTimer();
+      }
+
+      function updatePlayButton() {
+        playBtn.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        playBtn.setAttribute('aria-pressed', String(!isPlaying));
+      }
+
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        restartTimer();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        restartTimer();
+      });
+
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        updatePlayButton();
+        if (isPlaying) startTimer();
+        else stopTimer();
+      });
+
+      carousel.addEventListener('mouseenter', () => {
+        isHovered = true;
+        stopTimer();
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        isHovered = false;
+        startTimer();
+      });
+
+      carousel.addEventListener('focusin', () => {
+        isHovered = true;
+        stopTimer();
+      });
+
+      carousel.addEventListener('focusout', () => {
+        isHovered = false;
+        startTimer();
+      });
+
+      window.addEventListener('resize', updatePosition);
+
+      renderDots();
+      updatePlayButton();
+      updatePosition();
+      startTimer();
+    })();
   </script>
 </body>
 </html>
-
-```
